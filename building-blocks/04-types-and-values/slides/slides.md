@@ -332,12 +332,8 @@ System.out.println(0.1 + 0.2 == 0.3);
 ~~~
 
 <div class="fragment">
-
-~~~text
-0.30000000000000004
-false
-~~~
-
+<pre><code>0.30000000000000004
+false</code></pre>
 </div>
 
 **Aproximación binaria y redondeo.**
