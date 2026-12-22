@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java 21 a Fondo — Precisión float</title>
+  <link rel="stylesheet" href="/vendor/reveal.css">
+  <link rel="stylesheet" href="/vendor/theme/black.css">
+  <link rel="stylesheet" href="/pilot.css">
+</head>
+<body class="theory-only">
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <h2>¿Sumar uno siempre cambia un valor?</h2>
+        <p class="formula">float f = 16_777_216f;</p>
+        <p class="lead">¿Qué devuelve <code>f == f + 1f</code>?</p>
+        <p class="note">Antes de ejecutar, formula una hipótesis.</p>
+      </section>
+
+      <section data-auto-animate data-auto-animate-id="float-range">
+        <h2 data-id="heading">Valores representables en <code>float</code></h2>
+        <div class="track">
+          <div class="axis"></div>
+          <div class="point first" data-id="first"></div>
+          <div class="point second" data-id="second"></div>
+          <div class="label first">16 777 216</div>
+          <div class="label second">16 777 218</div>
+        </div>
+        <p class="note">En este intervalo, esos valores son consecutivos en binary32.</p>
+      </section>
+
+      <section data-auto-animate data-auto-animate-id="float-range">
+        <h2 data-id="heading">¿Dónde queda <code>+ 1f</code>?</h2>
+        <div class="track">
+          <div class="axis"></div>
+          <div class="point first" data-id="first"></div>
+          <div class="point second" data-id="second"></div>
+          <div class="label first">16 777 216</div>
+          <div class="label second">16 777 218</div>
+          <div class="candidate" data-id="candidate">
+            <div class="diamond"></div>
+            <div class="numeric">16 777 217</div>
+            <div class="arrow"></div>
+          </div>
+        </div>
+        <p class="note">El resultado matemático está justo a mitad de camino.</p>
+      </section>
+
+      <section data-auto-animate data-auto-animate-id="float-range">
+        <h2 data-id="heading">Redondeo: empate al par</h2>
+        <div class="track">
+          <div class="axis"></div>
+          <div class="point first" data-id="first"></div>
+          <div class="point second" data-id="second"></div>
+          <div class="label first">16 777 216</div>
+          <div class="label second">16 777 218</div>
+          <div class="candidate rounded" data-id="candidate">
+            <div class="diamond"></div>
+            <div class="numeric">16 777 217</div>
+            <div class="arrow"></div>
+          </div>
+          <div class="round-label">Se representa como 16 777 216</div>
+        </div>
+        <p class="answer">f == f + 1f → true</p>
+        <p class="note">El valor no se pierde «por ser grande»: se aplica redondeo IEEE 754.</p>
+      </section>
+
+      <section>
+        <h2>El mismo experimento con <code>double</code></h2>
+        <p class="formula">double d = 16_777_216d;</p>
+        <p class="answer">d == d + 1d → false</p>
+        <p class="explain">Con <code>double</code>, ambos enteros siguen siendo representables exactamente.</p>
+        <p class="note">JLS 21 §4.2.3 · Ejemplo: FloatPrecision.java</p>
+      </section>
+    </div>
+  </div>
+  <script src="/vendor/reveal.js"></script>
+  <script>
+    const deck = new Reveal({
+      width: 1152, height: 1080, margin: 0.035, minScale: 0.2, maxScale: 1.5,
+      hash: false, embedded: false, controls: false, progress: true,
+      center: true, transition: 'none', autoAnimate: true, autoAnimateDuration: 1,
+      autoAnimateEasing: 'ease-in-out', keyboard: true
+    });
+    deck.initialize();
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.data?.type !== 'episode04-pilot') return;
+      if (event.data.command === 'next') deck.next();
+      if (event.data.command === 'previous') deck.prev();
+    });
+  </script>
+</body>
+</html>

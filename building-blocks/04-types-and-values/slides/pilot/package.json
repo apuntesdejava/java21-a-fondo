@@ -1,0 +1,13 @@
+{
+  "name": "java21-episode04-float-visual-pilot",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Prototipo visual aislado de la grabación 40/60",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "devDependencies": {
+    "reveal.js": "6.0.2"
+  }
+}
