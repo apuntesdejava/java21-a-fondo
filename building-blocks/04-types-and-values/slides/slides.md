@@ -15,11 +15,7 @@ int value = 1;
 short small = value;
 ~~~
 
-<div class="fragment">
-
-**¿Compila?**
-
-</div>
+<p class="fragment"><strong>¿Compila?</strong></p>
 
 ---
 
@@ -45,11 +41,7 @@ final int value = 1;
 short small = value;
 ~~~
 
-<div class="fragment">
-
-**SÍ COMPILA:** expresión constante representable en `short`.
-
-</div>
+<p class="fragment"><strong>SÍ COMPILA:</strong> expresión constante representable en <code>short</code>.</p>
 
 <small>JLS 5.2; 15.29</small>
 
@@ -59,11 +51,7 @@ short small = value;
 
 **Valor** ≠ **tipo de expresión** ≠ **tipo de destino**
 
-<div class="fragment">
-
-Antes de ejecutar: **¿qué conversión permite Java?**
-
-</div>
+<p class="fragment">Antes de ejecutar: <strong>¿qué conversión permite Java?</strong></p>
 
 ---
 
@@ -114,11 +102,7 @@ long a = Integer.MAX_VALUE + 1;
 long b = Integer.MAX_VALUE + 1L;
 ~~~
 
-<div class="fragment">
-
-**¿Tendrán el mismo valor?**
-
-</div>
+<p class="fragment"><strong>¿Tendrán el mismo valor?</strong></p>
 
 ---
 
@@ -216,21 +200,9 @@ Un punto de código Unicode suplementario necesita **dos unidades UTF-16**.
 
 **Punto de código: U+1F600**
 
-<div class="fragment">
+<table class="fragment"><thead><tr><th>Primera unidad UTF-16</th><th>Segunda unidad UTF-16</th></tr></thead><tbody><tr><td><strong>D83D</strong></td><td><strong>DE00</strong></td></tr></tbody></table>
 
-| Primera unidad UTF-16 | Segunda unidad UTF-16 |
-| --- | --- |
-| **D83D** | **DE00** |
-
-</div>
-
-<div class="fragment">
-
-`String.length() == 2`
-
-`codePointCount(0, length()) == 1`
-
-</div>
+<div class="fragment"><p><code>String.length() == 2</code></p><p><code>codePointCount(0, length()) == 1</code></p></div>
 
 <small>JLS 3.1 · API String</small>
 
@@ -246,11 +218,7 @@ boolean other = (boolean) 1; // NO COMPILA
 
 **Solo `true` o `false`.**
 
-<div class="fragment">
-
-Que la JVM use instrucciones de tipo `int` no habilita conversiones numéricas en Java.
-
-</div>
+<p class="fragment">Que la JVM use instrucciones de tipo <code>int</code> no habilita conversiones numéricas en Java.</p>
 
 <small>JLS 4.2.5 · JVMS 2.3.4</small>
 
@@ -277,11 +245,7 @@ float f = 16_777_216f;
 System.out.println(f == f + 1f);
 ~~~
 
-<div class="fragment">
-
-**true**
-
-</div>
+<p class="fragment"><strong>true</strong></p>
 
 ¿Por qué?
 
@@ -299,11 +263,7 @@ Alrededor de 2²⁴:
    no representable en float
 ~~~
 
-<div class="fragment">
-
-**Sumar 1f al primer valor redondea al mismo valor.**
-
-</div>
+<p class="fragment"><strong>Sumar 1f al primer valor redondea al mismo valor.</strong></p>
 
 <small>Esquema de valores discretos; no es una escala de memoria.</small>
 
@@ -331,10 +291,8 @@ System.out.println(0.1 + 0.2);
 System.out.println(0.1 + 0.2 == 0.3);
 ~~~
 
-<div class="fragment">
-<pre><code>0.30000000000000004
+<pre class="fragment"><code>0.30000000000000004
 false</code></pre>
-</div>
 
 **Aproximación binaria y redondeo.**
 
@@ -380,11 +338,7 @@ System.out.println(a[0]); // 9
           elemento[0] = 9
 ~~~
 
-<div class="fragment">
-
-**Es un modelo lógico, no un mapa físico de memoria.**
-
-</div>
+<p class="fragment"><strong>Es un modelo lógico, no un mapa físico de memoria.</strong></p>
 
 <small>JLS 4.3</small>
 
@@ -416,11 +370,7 @@ int copy = box;
 
 **boxing** · **unboxing**
 
-<div class="fragment">
-
-`javap -c` permite observar `Integer.valueOf` y `intValue` en el bytecode generado.
-
-</div>
+<p class="fragment"><code>javap -c</code> permite observar <code>Integer.valueOf</code> y <code>intValue</code> en el bytecode generado.</p>
 
 ---
 
@@ -434,11 +384,7 @@ int 42 ── boxing ──► Integer(42)
                          int 42
 ~~~
 
-<div class="fragment">
-
-**Automático no significa que siempre pueda completarse.**
-
-</div>
+<p class="fragment"><strong>Automático no significa que siempre pueda completarse.</strong></p>
 
 <small>JLS 5.1.7; 5.1.8</small>
 
