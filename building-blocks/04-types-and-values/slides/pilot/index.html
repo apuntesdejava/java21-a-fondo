@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java 21 a Fondo — Piloto 40/60</title>
+  <link rel="stylesheet" href="/pilot.css">
+</head>
+<body class="split-preview">
+  <main class="recording-canvas" aria-label="Composición de prueba 40% código y 60% teoría">
+    <section class="code-area" aria-label="Representación de código">
+      <header><strong>40 % · CÓDIGO</strong><span>Referencia, no captura de gVim</span></header>
+      <div class="editor">
+        <div class="editor-title">FloatPrecision.java</div>
+        <pre><code><span class="kw">float</span> f = 16_777_216f;
+<span class="kw">double</span> d = 16_777_216d;
+
+System.out.println(
+    f == f + 1f);
+System.out.println(
+    d == d + 1d);</code></pre>
+      </div>
+      <div class="terminal">
+        <div class="editor-title">Salida verificada con Java 21</div>
+        <pre>$ javac FloatPrecision.java
+$ java FloatPrecision
+<span class="good">true
+false</span></pre>
+      </div>
+      <p class="preview-disclaimer">En OBS, este panel será gVim y terminal reales. Aquí solo simula su ocupación visual.</p>
+    </section>
+    <section class="theory-area" aria-label="Presentación reveal.js">
+      <div class="theory-bar">
+        <strong>60 % · TEORÍA</strong>
+        <div class="controls">
+          <button id="previous" type="button" aria-label="Paso anterior">◀ Anterior</button>
+          <button id="next" type="button">Siguiente ▶</button>
+        </div>
+      </div>
+      <iframe id="deck" title="Animación reveal.js de precisión float" src="/theory.html" allowfullscreen></iframe>
+    </section>
+  </main>
+  <script>
+    const frame = document.getElementById('deck');
+    function command(name) {
+      frame.contentWindow?.postMessage({ type: 'episode04-pilot', command: name }, location.origin);
+    }
+    document.getElementById('previous').addEventListener('click', () => command('previous'));
+    document.getElementById('next').addEventListener('click', () => command('next'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === ' ') {
+        event.preventDefault(); command('next');
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault(); command('previous');
+      }
+    });
+  </script>
+</body>
+</html>
