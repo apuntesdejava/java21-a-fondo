@@ -1,25 +1,10 @@
-# Piloto de presentación 40/60 — Episodio 04
+# Presentación del episodio 04 — Visor 40/60
 
-Este directorio contiene una **prueba técnica ejecutable** de composición y movimiento con reveal.js. **No sustituye** la fuente canónica del episodio: [`../slides.md`](../slides.md). Tampoco contiene la configuración definitiva de OBS.
+La **fuente canónica de las diapositivas** es [`../slides.md`](../slides.md). Este directorio contiene el visor reveal.js y la hoja CSS que adaptan ese Markdown al **60 % derecho** de una grabación Full HD. El servidor local no convierte ni exporta el Markdown a PPTX/PDF.
 
-## Objetivo
+## Ejecutar en PowerShell
 
-Comprobar con el ejemplo Java verificado `FloatPrecision.java` que pueden coexistir:
-- 40 % de área de código/terminal a la izquierda;
-- 60 % para la presentación y una animación real a la derecha;
-- avance manual sin alternar toda la pantalla.
-
-En la vista piloto el código **es una reproducción de lectura**, no gVim real. Cuando se componga en OBS, cada área se obtendrá de su ventana real.
-
-## Requisitos
-
-Node.js y npm locales (sin derechos de administrador). El visor utiliza `reveal.js@6.0.2` como dependencia del proyecto. El servidor utiliza el módulo HTTP nativo de Node; no instala servicios ni requiere Docker. Se necesita acceso al registro npm **solo para la primera instalación**.
-
-> La serie Java usa JDK 21. Este piloto visual no compila Java; reproduce la salida ya verificada del ejemplo público.
-
-## Ejecución en PowerShell
-
-Desde la **raíz del repositorio público** en la rama de este PR:
+Desde la raíz del **repositorio público**, en esta rama:
 
 ```powershell
 cd building-blocks/04-types-and-values/slides/pilot
@@ -27,28 +12,38 @@ npm install
 npm start
 ```
 
-Abrir **http://127.0.0.1:4173/** para ver la composición 40/60. Los botones **Anterior** y **Siguiente** controlan el reveal.js de la derecha. Para ver únicamente la zona de teoría, abrir **http://127.0.0.1:4173/theory.html**.
+- **http://127.0.0.1:4173/** — **vista de ensayo 40/60**; izquierda = ejemplo `FloatPrecision.java` **estático**, derecha = todas las slides desde `../slides.md`. Botones Anterior/Siguiente.
+- **http://127.0.0.1:4173/presentation.html** — **solo teoría**, fuente aconsejada para componer con gVim real mediante OBS.
+- **http://127.0.0.1:4173/theory.html** — conserva el **prototipo original de animación `float`** para comparar.
 
-Si PowerShell bloquea `npm.ps1`, ejecutar `npm.cmd install` y `npm.cmd start`. Si el puerto 4173 ya está ocupado, establecer un puerto alternativo en esa sesión (ej. `$env:PORT = "4174"`) antes de iniciar.
+El código ilustrativo **NO cambia al avanzar las slides**. Esta vista es una prueba de geometría y legibilidad. La grabación real debe reemplazar la columna izquierda por captura independiente de gVim y terminal. No confundir el mock con un IDE/terminal operativo.
 
-Pulsar **Ctrl+C** en la terminal para detener el servidor.
+Si PowerShell bloquea `npm.ps1`, usar `npm.cmd install` y `npm.cmd start`. Para detener el servidor, Ctrl+C. Si el puerto está ocupado, establecer `$env:PORT = "4174"` antes de ejecutar npm start.
 
-## Qué observar
+## Contenido de la presentación
 
-1. El panel izquierdo mantiene la misma posición mientras avanza reveal.js.
-2. En el lado derecho aparecen primero los valores `16_777_216` y `16_777_218`.
-3. Se añade `16_777_217`, que no es representable en ese intervalo como valor `float`.
-4. El marcador se mueve al valor `16_777_216` y se explica el **empate al par**.
-5. La comparación `float` imprime `true`; `double` imprime `false`.
+Las slides se han reescrito para evitar duplicar todo el código mostrado a la izquierda. Conservan la secuencia conceptual del episodio 04, con preguntas de compilación, rangos de primitivos, literales, UTF-16, boolean, precisión flotante, referencias, String y boxing/unboxing. Incluyen visualizaciones progresivas de:
 
-La secuencia utiliza **Auto-Animate**, no solo fragmentos que aparecen y desaparecen. Está controlada por el usuario y no depende del tiempo de la locución.
+- UTF-16: un punto de código Unicode, dos unidades de código.
+- Precisión `float`: valores representables y redondeo cerca de 2²⁴.
+- Alias de un array: dos referencias, un solo objeto.
+- Boxing, unboxing y la excepción por `null`.
 
-## Límites explícitos
+Los cambios progresivos combinan **fragmentos reveal.js y transiciones CSS**. **No sustituirlos por Mermaid sin verificar su renderización**. La secuencia aislada anterior de `float` (en `theory.html`) sigue mostrando el prototipo Auto-Animate y permanece disponible.
 
-- El piloto usa un diseño de referencia **1920 × 1080**. Probar maximizado o con una ventana de esas dimensiones y después comprobar legibilidad en OBS.
-- El código está representado como texto estático para probar composición. Sustituirlo por gVim y terminal reales requiere configurar sus capturas en OBS.
-- Esta prueba **no valida visualmente** por sí sola las 34 diapositivas ni sus fragmentos; `slides.md` permanece sin cambios.
-- Tampoco prueba el efecto de la compresión de vídeo, resolución de móvil, controles del navegador o el cambio de foco durante una grabación real.
-- El piloto es HTML/CSS versionado para comprobación; una vez aprobado el lenguaje visual, adaptar el episodio dentro de la fuente canónica `slides.md`.
+## Verificación que debe realizarse antes de grabar
 
-**Referencia normativa:** [JLS 21 §4.2.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.3).
+1. Comprobar que las slides se separan correctamente y **no aparece `---` como texto**.
+2. Comprobar que se renderizan las tablas y todos los fragmentos, no etiquetas HTML literales.
+3. Verificar que las animaciones de `float`, UTF-16, referencia y unboxing se comprenden en el panel de 1152 × 1080.
+4. Revisar posibles desbordamientos, especialmente tabla de rangos, flujo de referencias, fragmentos y referencia final.
+5. Comprobar lectura en pantalla pequeña y en una reproducción de vídeo comprimida.
+6. En OBS, verificar que las dos capturas siguen visibles al cambiar foco y que gVim/terminal se leen a 768 px de anchura.
+
+**La revisión estática del repositorio no sustituye la inspección visual en navegador.** Si algo se ve mal, corregir primero la fuente versionada.
+
+## Contenido público y rigores técnicos
+
+- Todos los ejemplos compilables y no compilables viven en `../../examples/`.
+- Normas de Java 21: [JLS](https://docs.oracle.com/javase/specs/jls/se21/html/index.html), [JVMS](https://docs.oracle.com/javase/specs/jvms/se21/html/index.html).
+- No se ha modificado el guion del Studio ni se han generado derivados.
