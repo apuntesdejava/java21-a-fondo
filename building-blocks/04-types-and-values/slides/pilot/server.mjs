@@ -23,7 +23,10 @@ const server = createServer(async (req, res) => {
   const relative = allowed.get(route);
   if (!relative) { res.writeHead(404); res.end('No encontrado'); return; }
   const file = resolve(root, relative);
-  if (!file.startsWith(root + sep)) { res.writeHead(403); res.end(); return; }
+  // El unico archivo permitido fuera de /pilot es la fuente canonica ../slides.md.
+  if (!file.startsWith(root + sep) && file !== resolve(root, '../slides.md')) {
+    res.writeHead(403); res.end(); return;
+  }
   try {
     const info = await stat(file);
     if (!info.isFile()) throw Error('Not a file');
