@@ -4,68 +4,49 @@
 
 ### Episodio 04
 
-**¿Qué significa que un valor tenga un tipo?**
+**El código a la izquierda. Aquí explicamos por qué.**
 
 ---
 
-## Una pregunta aparentemente sencilla
+## ¿Compila?
 
-~~~java
-int value = 1;
-short small = value;
-~~~
+### `int` → `short`
 
-<p class="fragment"><strong>¿Compila?</strong></p>
+**El valor es 1. ¿Basta para asignarlo?**
 
----
+<p class="fragment status-bad">NO COMPILA</p>
 
-## NO COMPILA
+<p class="fragment minor">El tipo de la expresión es <code>int</code>, aunque el valor sea pequeño.</p>
 
-~~~java
-int value = 1;
-short small = value; // NO COMPILA
-~~~
-
-**La expresión tiene tipo `int`.**
-
-El valor observado no habilita cualquier conversión.
-
-<small>JLS 5.2 — Assignment Contexts</small>
+<small>JLS 21 §5.2 · Ejemplo 01</small>
 
 ---
 
-## Cambiemos una pieza
+## Cambiamos una palabra: `final`
 
-~~~java
-final int value = 1;
-short small = value;
-~~~
+### Constante conocida en compilación
 
-<p class="fragment"><strong>SÍ COMPILA:</strong> expresión constante representable en <code>short</code>.</p>
+<p class="fragment status-good">SÍ COMPILA</p>
 
-<small>JLS 5.2; 15.29</small>
+<p class="fragment">Una expresión constante de tipo <code>int</code>, representable en <code>short</code>, admite esta conversión de asignación.</p>
+
+<small>JLS 21 §§5.2, 15.29 · Ejemplo 02</small>
 
 ---
 
-## Nuestra idea central
+## Tres preguntas diferentes
 
-**Valor** ≠ **tipo de expresión** ≠ **tipo de destino**
+<div class="value-grid"><div>Valor</div><div>Tipo de la expresión</div><div>Tipo del destino</div></div>
 
-<p class="fragment">Antes de ejecutar: <strong>¿qué conversión permite Java?</strong></p>
+<p class="fragment lead">¿Qué conversión autoriza Java <strong>en compilación</strong>?</p>
 
 ---
 
 ## Ocho tipos primitivos
 
-| Familia | Tipos |
-| --- | --- |
-| Integrales | `byte`, `short`, `int`, `long`, `char` |
-| Flotantes | `float`, `double` |
-| Lógico | `boolean` |
+<div class="type-grid"><div class="type-card"><strong>Integrales</strong><p><code>byte</code> · <code>short</code> · <code>int</code><br><code>long</code> · <code>char</code></p></div><div class="type-card"><strong>Flotantes</strong><p><code>float</code> · <code>double</code></p></div><div class="type-card"><strong>Lógico</strong><p><code>boolean</code></p></div></div>
 
-**El tipo es una decisión sobre valores y operaciones.**
-
-<small>JLS 4.2</small>
+<small>JLS 21 §4.2</small>
 
 ---
 
@@ -78,370 +59,289 @@ short small = value;
 | `int` | 32 | −2³¹ … 2³¹−1 |
 | `long` | 64 | −2⁶³ … 2⁶³−1 |
 
-**Ancho del valor ≠ memoria física universal de una variable.**
-
-<small>JLS 4.2.1</small>
+<small>El tamaño del valor no fija la memoria física de cada variable. JLS §4.2.1</small>
 
 ---
 
 ## ¿Por qué no usar siempre `long`?
 
-- Rango necesario.
-- Formato de datos e interoperabilidad.
-- Semántica y legibilidad.
-- Volumen de elementos, cuando corresponda.
+<div class="concept-stack"><p>Rango y significado</p><p>Interoperabilidad y formatos</p><p>Legibilidad del modelo</p></div>
 
-**Elegimos por el problema, no solo por los bits.**
+<p class="fragment lead">El tipo expresa una decisión de diseño, no solo un número de bits.</p>
 
 ---
 
-## ¿Salvará `long` este cálculo?
+## `long` no repara un overflow anterior
 
-~~~java
-long a = Integer.MAX_VALUE + 1;
-long b = Integer.MAX_VALUE + 1L;
-~~~
+### Observa los dos cálculos del editor
 
-<p class="fragment"><strong>¿Tendrán el mismo valor?</strong></p>
+<p class="fragment status-bad"><code>MAX_VALUE + 1</code> → −2147483648</p>
 
----
+<p class="fragment status-good"><code>MAX_VALUE + 1L</code> → 2147483648</p>
 
-## El tipo de la operación importa
-
-~~~text
-Integer.MAX_VALUE + 1
-        int    + int
-            ↓
-       overflow int
-            ↓
-        -2147483648
-            ↓
-        asignación a long
-~~~
-
-**Resultado de `a`: −2147483648**
+<small>JLS 21 §§4.2.2, 5.6 · Ejemplo 03</small>
 
 ---
 
-## Una diferencia: el sufijo `L`
+## ¿Dónde sucede el overflow?
 
-~~~text
-Integer.MAX_VALUE + 1L
-        int    + long
-            ↓
-        operación long
-            ↓
-         2147483648
-~~~
+<div class="pipeline"><span><code>int + int</code></span><b>→</b><span>resultado <code>int</code></span><b>→</b><span><code>long</code></span></div>
 
-**Resultado de `b`: 2147483648**
+<p class="fragment lead">La asignación ocurre <strong>después</strong> de la operación.</p>
 
-<small>JLS 4.2.2; 5.6</small>
+<p class="fragment minor">El destino no puede recuperar información perdida.</p>
 
 ---
 
-## El literal también tiene reglas
+## Cambia el literal, cambia la operación
 
-~~~java
-System.out.println(010);    // 8
-System.out.println(0b1010); // 10
-System.out.println(0xA);    // 10
-~~~
+<div class="pipeline"><span><code>int + long</code></span><b>→</b><span>operación <code>long</code></span></div>
 
-**Cero inicial: octal, no decimal.**
+<p class="fragment status-good">2147483648</p>
 
-<small>JLS 3.10.1</small>
+<small>También recuerda: `short + short` produce `int`.</small>
 
 ---
 
-## ¿Dónde puede ir `_`?
+## Literales: distintas escrituras
 
-~~~java
-int a = 1__000; // COMPILA
-int b = 123_;   // NO COMPILA
-~~~
+<div class="triple"><div><code>010</code><strong>8</strong><small>octal</small></div><div><code>0b1010</code><strong>10</strong><small>binario</small></div><div><code>0xA</code><strong>10</strong><small>hexadecimal</small></div></div>
 
-Y **`1.0` es `double` por defecto**:
+<p class="fragment lead">¡El cero inicial de un entero puede indicar octal!</p>
 
-~~~java
-float f = 1.0; // NO COMPILA
-~~~
-
-<small>JLS 3.10.1; 3.10.2</small>
+<small>JLS 21 §3.10.1 · Ejemplo 04</small>
 
 ---
 
-## `char` también es integral
+## Las reglas de escritura importan
 
-~~~java
-char c = 'A';
+<div class="compare"><div><span class="status-good"><code>1__000</code></span><p>Válido</p></div><div><span class="status-bad"><code>123_</code></span><p>NO COMPILA</p></div></div>
 
-System.out.println((int)c); // 65
-System.out.println(c + 1);  // 66
-~~~
+<p class="fragment">Y <code>1.0</code> tiene tipo <strong><code>double</code></strong> por defecto: `float f = 1.0;` <strong>NO COMPILA</strong>.</p>
 
-**16 bits sin signo** · 0 … 65 535
-
-<small>JLS 4.2.1</small>
+<small>JLS 21 §§3.10.1–3.10.2 · Ejemplos 05 y 06</small>
 
 ---
 
-## Pero una letra visible no siempre es un `char`
+## `char`: integral, sin signo
 
-`char` = **una unidad UTF-16**
+<div class="metric">16 <span>bits</span></div>
 
-Un punto de código Unicode suplementario necesita **dos unidades UTF-16**.
+**Rango: 0 … 65 535**
 
-**Pregunta:** ¿cuánto mide `"😀"` con `String.length()`?
+<p class="fragment"><code>'A'</code> representa 65; <code>'A' + 1</code> produce 66.</p>
 
----
-
-## Un emoji, dos unidades
-
-**Punto de código: U+1F600**
-
-<table class="fragment"><thead><tr><th>Primera unidad UTF-16</th><th>Segunda unidad UTF-16</th></tr></thead><tbody><tr><td><strong>D83D</strong></td><td><strong>DE00</strong></td></tr></tbody></table>
-
-<div class="fragment"><p><code>String.length() == 2</code></p><p><code>codePointCount(0, length()) == 1</code></p></div>
-
-<small>JLS 3.1 · API String</small>
+<small>JLS 21 §4.2.1 · Ejemplo 07</small>
 
 ---
 
-## `boolean` no es un número
+## `char` no equivale a «símbolo visible»
 
-~~~java
-boolean enabled = true;
+### Una unidad de código UTF-16
 
-boolean other = (boolean) 1; // NO COMPILA
-~~~
+**Un punto de código suplementario puede ocupar dos unidades.**
 
-**Solo `true` o `false`.**
+<p class="fragment lead">¿Cuánto devuelve <code>"😀".length()</code>?</p>
 
-<p class="fragment">Que la JVM use instrucciones de tipo <code>int</code> no habilita conversiones numéricas en Java.</p>
+---
 
-<small>JLS 4.2.5 · JVMS 2.3.4</small>
+## UTF-16: un punto de código
+
+<div class="emoji-box"><strong>😀</strong><span>U+1F600</span></div>
+
+<p class="fragment minor">Punto de código Unicode</p>
+
+---
+
+## UTF-16: dos unidades
+
+<div class="emoji-box"><strong>😀</strong><span>U+1F600</span></div>
+
+<div class="utf-flow"><span class="fragment fade-in-then-semi-out">unidad alta<br><strong>D83D</strong></span><span class="fragment fade-in">unidad baja<br><strong>DE00</strong></span></div>
+
+<p class="fragment lead"><code>length() == 2</code> · <code>codePointCount(...) == 1</code></p>
+
+<small>Representación UTF-16, no dos caracteres visibles · Ejemplo 08</small>
+
+---
+
+## `boolean` no es numérico
+
+<div class="compare"><div><strong class="status-good">true</strong></div><div><strong class="status-good">false</strong></div></div>
+
+<p class="fragment status-bad"><code>(boolean) 1</code> → NO COMPILA</p>
+
+<p class="fragment minor">La representación interna de una JVM no permite conversiones numéricas en el lenguaje Java.</p>
+
+<small>JLS 21 §4.2.5 · Ejemplo 09</small>
 
 ---
 
 ## `float` y `double`
 
-| Tipo | Formato | Precisión del significando |
+| | `float` | `double` |
 | --- | --- | --- |
-| `float` | binary32 | 24 bits |
-| `double` | binary64 | 53 bits |
+| IEEE 754 | binary32 | binary64 |
+| Significando | 24 bits | 53 bits |
 
-**Rango y precisión son propiedades diferentes.**
+**Rango ≠ precisión**
 
-<small>JLS 4.2.3</small>
-
----
-
-## ¿Sumar uno siempre cambia un valor?
-
-~~~java
-float f = 16_777_216f;
-
-System.out.println(f == f + 1f);
-~~~
-
-<p class="fragment"><strong>true</strong></p>
-
-¿Por qué?
+<small>JLS 21 §4.2.3</small>
 
 ---
 
-## Valores representables: `float`
+## ¿Sumar 1 siempre cambia un `float`?
 
-Alrededor de 2²⁴:
+<div class="metric">2²⁴</div>
 
-~~~text
-16 777 216         16 777 218
-     ●──────────────────●
-             ↑
-        16 777 217
-   no representable en float
-~~~
+<p class="lead">En el editor: <code>16_777_216f</code></p>
 
-<p class="fragment"><strong>Sumar 1f al primer valor redondea al mismo valor.</strong></p>
-
-<small>Esquema de valores discretos; no es una escala de memoria.</small>
+<p class="fragment status-good"><code>f == f + 1f</code> → true</p>
 
 ---
 
-## Con `double` cambia el resultado
+## Valores representables cerca de 2²⁴
 
-~~~java
-float  f = 16_777_216f;
-double d = 16_777_216d;
+<div class="float-track"><div class="float-line"></div><span class="float-dot first"></span><span class="float-dot last"></span><span class="float-label first">16 777 216</span><span class="float-label last">16 777 218</span></div>
 
-System.out.println(f == f + 1f); // true
-System.out.println(d == d + 1d); // false
-~~~
-
-**Más precisión ≠ precisión infinita.**
+<p class="minor">Valores <code>float</code> consecutivos en este intervalo.</p>
 
 ---
 
-## ¿Y `0.1 + 0.2`?
+## La suma ideal cae a mitad de camino
 
-~~~java
-System.out.println(0.1 + 0.2);
+<div class="float-track"><div class="float-line"></div><span class="float-dot first"></span><span class="float-dot last"></span><span class="float-candidate fragment fade-in">16 777 217 ↓</span><span class="float-label first">16 777 216</span><span class="float-label last">16 777 218</span></div>
 
-System.out.println(0.1 + 0.2 == 0.3);
-~~~
-
-<pre class="fragment"><code>0.30000000000000004
-false</code></pre>
-
-**Aproximación binaria y redondeo.**
+<p class="fragment lead">Ese valor entero no es representable como <code>float</code> aquí.</p>
 
 ---
 
-## Valores primitivos: copiamos el valor
+## Redondeo: empate al par
 
-~~~java
-int a = 7;
-int b = a;
-b = 9;
+<div class="float-track"><div class="float-line"></div><span class="float-dot first target"></span><span class="float-dot last"></span><span class="float-moving fragment custom float-round">+1</span><span class="float-label first">16 777 216</span><span class="float-label last">16 777 218</span></div>
 
-System.out.println(a); // 7
-~~~
+<p class="fragment status-good"><code>f == f + 1f</code> → true</p>
 
-**La reasignación de `b` no cambia `a`.**
+<small>No «ignora el uno»: aplica redondeo a un valor representable.</small>
 
 ---
 
-## Referencias: también copiamos un valor
+## ¿Y con `double`?
 
-~~~java
-int[] a = {7};
-int[] b = a;
+<div class="compare"><div><small>float</small><strong class="status-good">true</strong></div><div><small>double</small><strong class="status-bad">false</strong></div></div>
 
-b[0] = 9;
-System.out.println(a[0]); // 9
-~~~
+<p class="fragment minor">Aquí, <code>double</code> puede representar exactamente ambos enteros.</p>
 
-**El valor copiado es una referencia, no el objeto.**
+<small>Ejemplo 10 · JLS 21 §4.2.3</small>
 
 ---
 
-## Dos variables, un mismo array
+## Los decimales tampoco son exactos siempre
 
-~~~text
-    variable a ─────┐
-                    ▼
-                [ int[] ]
-                    ▲
-    variable b ─────┘
+<div class="metric">0.1 + 0.2</div>
 
-          elemento[0] = 9
-~~~
+<p class="fragment lead">0.30000000000000004</p>
 
-<p class="fragment"><strong>Es un modelo lógico, no un mapa físico de memoria.</strong></p>
+<p class="fragment status-bad"><code>0.1 + 0.2 == 0.3</code> → false</p>
 
-<small>JLS 4.3</small>
+<small>Ejemplo 11 · Aproximación binaria y redondeo</small>
 
 ---
 
-## `String` NO es primitivo
+## Copiar un primitivo
 
-~~~java
-String text = "hola";
-Object object = text;
+<div class="reference-diagram"><div class="ref-variable"><span>a</span><strong>7</strong></div><div class="ref-variable"><span>b</span><strong class="fragment">9</strong></div></div>
 
-System.out.println(object instanceof String);
-// true
-~~~
+<p class="fragment lead">Cambiar <code>b</code> no cambia el valor de <code>a</code>.</p>
 
-**Un literal de texto no convierte a `String` en primitivo.**
-
-<small>JLS 4.3.3</small>
+<small>Ejemplo 12</small>
 
 ---
 
-## De `int` a `Integer` y de regreso
+## Copiar una referencia
 
-~~~java
-int n = 42;
-Integer box = n;
-int copy = box;
-~~~
+<div class="reference-diagram"><div class="reference-names"><div><strong>a</strong> ────┐</div><div><strong>b</strong> ────┘</div></div><div class="ref-arrow">→</div><div class="ref-object">array <code>int[]</code><strong class="fragment custom cell-change">7 → 9</strong></div></div>
 
-**boxing** · **unboxing**
+<p class="fragment lead">Dos variables; <strong>un solo array</strong>.</p>
 
-<p class="fragment"><code>javap -c</code> permite observar <code>Integer.valueOf</code> y <code>intValue</code> en el bytecode generado.</p>
+<small>Modelo lógico, no mapa físico de memoria · JLS §4.3</small>
 
 ---
 
-## El camino del unboxing
+## ¿Qué copiamos al asignar?
 
-~~~text
-int 42 ── boxing ──► Integer(42)
-                           │
-                       unboxing
-                           ▼
-                         int 42
-~~~
+<div class="compare"><div><small>Primitivo</small><strong>valor</strong></div><div><small>Referencia</small><strong>referencia</strong></div></div>
 
-<p class="fragment"><strong>Automático no significa que siempre pueda completarse.</strong></p>
-
-<small>JLS 5.1.7; 5.1.8</small>
+<p class="fragment lead">Copiar la referencia <strong>no copia el objeto</strong>.</p>
 
 ---
 
-## ¿Qué ocurre con `null`?
+## `String` es un tipo de referencia
 
-~~~java
-Integer value = null;
+<div class="type-card central"><strong>String</strong><p>Clase, no noveno primitivo</p></div>
 
-System.out.println(value == null);
-System.out.println(value == 0);
-~~~
+<p class="fragment minor">Un literal de texto no convierte a <code>String</code> en un tipo primitivo.</p>
 
-**Dos preguntas:**
-
-1. ¿Compila?
-2. ¿Qué sucede al ejecutarlo?
+<small>JLS 21 §4.3.3 · Ejemplo 13</small>
 
 ---
 
-## El resultado depende de la operación
+## Boxing y unboxing
 
-~~~text
-value == null
-   │
-   └─ comparación de referencias → true
+<div class="boxing-flow"><span class="primitive-box"><code>int</code><strong>42</strong></span><span class="fragment fade-in arrow-word">boxing →</span><span class="wrapper-box fragment fade-in"><code>Integer</code><strong>42</strong></span></div>
 
-value == 0
-   │
-   └─ requiere unboxing
-                 │
-                 └─ null → NullPointerException
-~~~
+<p class="fragment lead">El compilador puede invocar <code>Integer.valueOf</code>.</p>
 
-**Compila; la segunda línea falla en runtime.**
+<small>Ejemplo 14 · Inspección con <code>javap -c</code></small>
 
-<small>JLS 5.1.8; 15.21</small>
+---
+
+## Volvemos a `int`
+
+<div class="boxing-flow"><span class="wrapper-box"><code>Integer</code><strong>42</strong></span><span class="fragment fade-in arrow-word">unboxing →</span><span class="primitive-box fragment fade-in"><code>int</code><strong>42</strong></span></div>
+
+<p class="fragment lead"><code>intValue()</code> aparece en el bytecode.</p>
+
+<small>JLS 21 §§5.1.7–5.1.8</small>
+
+---
+
+## Dos comparaciones con `null`
+
+### Observa el código del editor
+
+<div class="compare"><div><code>value == null</code><strong class="fragment status-good">true</strong></div><div><code>value == 0</code><strong class="fragment status-bad">NPE</strong></div></div>
+
+<p class="fragment lead">El código **compila**. La segunda comparación falla en runtime.</p>
+
+<small>Ejemplo 15</small>
+
+---
+
+## El punto donde falla
+
+<div class="boxing-flow"><span class="wrapper-box"><code>Integer</code><strong>null</strong></span><span class="fragment fade-in arrow-word">unboxing →</span><span class="fragment status-bad"><strong>NullPointerException</strong></span></div>
+
+<p class="fragment minor">Comparar con <code>0</code> exige convertir la referencia a <code>int</code>.</p>
+
+<small>JLS 21 §§5.1.8, 15.21</small>
 
 ---
 
 ## OCP WATCH: tres preguntas
 
-1. **¿Compila?** Tipos, conversiones, constantes.
-2. **¿Qué pasa en runtime?** Valores, redondeo, excepciones.
-3. **¿Qué elegirías profesionalmente?** Rango, precisión, semántica.
+<div class="concept-stack"><p><strong>Compile-time:</strong> ¿compila?</p><p><strong>Runtime:</strong> ¿qué hace o qué excepción lanza?</p><p><strong>Práctica:</strong> ¿sería un diseño adecuado?</p></div>
 
-**Legalidad y diseño son preguntas distintas.**
+**La legalidad del código y su calidad son cuestiones diferentes.**
 
 ---
 
-## Lo que ya podemos razonar
+## Lo que ya sabemos explicar
 
-- El destino no determina el tipo de toda operación.
-- Un `char` es una unidad UTF-16.
-- `boolean` no admite casts numéricos.
-- Los flotantes representan valores discretos.
+- El destino no redefine una operación previa.
+- Un `char` almacena una unidad UTF-16.
+- `boolean` no es numérico.
+- `float` representa valores discretos.
 - Copiar una referencia no copia un objeto.
 - El unboxing puede fallar en runtime.
 
@@ -449,15 +349,15 @@ value == 0
 
 ## Seguimos en Java 21 a Fondo
 
-**Tipos y valores** son la base para entender:
+**Tipos y valores** nos preparan para:
 
-**declaración → inicialización → inferencia → ámbito → ciclo de vida**
+### Declaraciones · Inicialización · Inferencia · Ámbito
 
-### Próximo episodio: Variables en Java
+**Próximo episodio: Variables en Java**
 
 ---
 
-## Referencias principales
+## Referencias y experimentos
 
 - [JLS 21 — Tipos y valores](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html)
 - [JLS 21 — Conversiones](https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html)
@@ -465,4 +365,4 @@ value == 0
 - [JVMS 21 — Tipos primitivos](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.3)
 - [API Java SE 21](https://docs.oracle.com/en/java/javase/21/docs/api/index.html)
 
-**Los experimentos completos están en el repositorio del episodio.**
+**El código reproducible está en `examples/` y `experiments/`.**

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Java 21 a Fondo — Episodio 04 · Presentación 40/60</title>
+  <link rel="stylesheet" href="/vendor/reveal.css">
+  <link rel="stylesheet" href="/vendor/theme/black.css">
+  <link rel="stylesheet" href="/presentation.css">
+</head>
+<body class="theory-only">
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown="/slides.md" data-separator="^---$" data-separator-vertical="^\|\|\|$" data-charset="utf-8"></section>
+    </div>
+  </div>
+  <script src="/vendor/reveal.js"></script>
+  <script src="/vendor/markdown.js"></script>
+  <script>
+    const deck = new Reveal({
+      width: 1152, height: 1080, margin: 0.045,
+      minScale: 0.2, maxScale: 1.5, controls: false,
+      progress: true, center: true, transition: 'none',
+      autoAnimate: true, autoAnimateDuration: 0.9,
+      plugins: [RevealMarkdown]
+    });
+    deck.initialize();
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.data?.type !== 'episode04-pilot') return;
+      if (event.data.command === 'next') deck.next();
+      if (event.data.command === 'previous') deck.prev();
+    });
+  </script>
+</body>
+</html>
