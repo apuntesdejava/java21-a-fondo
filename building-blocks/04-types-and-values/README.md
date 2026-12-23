@@ -9,6 +9,6 @@ Este episodio estudia ocho primitivos, rangos, literales, conversiones, precisi�
 - [Experimentos y salidas esperadas](experiments/README.md)
 - [Ejemplos Java 21](examples/)
 
-Las [diapositivas](slides/slides.md), [hoja de consulta](cheat-sheet/cheat-sheet.md) y [preguntas](quiz/questions.md) aún **no están preparadas**: sus archivos son marcadores mínimos para la validación estructural de la CI, no material final.
+Las [diapositivas reveal.js](slides/slides.md) y la [hoja de consulta](cheat-sheet/cheat-sheet.md) ya contienen material del episodio; el [cuestionario OCP](quiz/questions.md) sigue pendiente de elaboración. El visor local de la presentación está documentado en [slides/pilot/README.md](slides/pilot/README.md).
 
 Referencias oficiales: [JLS 21](https://docs.oracle.com/javase/specs/jls/se21/html/index.html) · [API Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/index.html).
