@@ -13,7 +13,7 @@ const allowed = new Map([
   ['/theory.html', 'theory.html'], ['/pilot.css', 'pilot.css'],
   ['/presentation.html', 'presentation.html'], ['/presentation.css', 'presentation.css'],
   ['/slides.md', '../slides.md'],
-  ['/vendor/markdown.js', 'node_modules/reveal.js/plugin/markdown/markdown.js'],
+  ['/vendor/markdown.js', 'node_modules/reveal.js/dist/plugin/markdown.js'],
   ['/vendor/reveal.js', 'node_modules/reveal.js/dist/reveal.js'],
   ['/vendor/reveal.css', 'node_modules/reveal.js/dist/reveal.css'],
   ['/vendor/theme/black.css', 'node_modules/reveal.js/dist/theme/black.css']

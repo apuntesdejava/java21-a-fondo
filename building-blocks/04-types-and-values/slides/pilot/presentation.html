@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="/presentation.css">
 </head>
 <body class="theory-only">
+  <div id="load-error" role="alert" hidden style="position:fixed;z-index:9999;inset:20px auto auto 20px;max-width:85%;padding:20px;background:#4a1624;color:#fff;font:22px Segoe UI,sans-serif;border:2px solid #ffa6a6;border-radius:12px"></div>
   <div class="reveal">
     <div class="slides">
       <section data-markdown="/slides.md" data-separator="^---$" data-separator-vertical="^\|\|\|$" data-charset="utf-8"></section>
@@ -24,7 +25,19 @@
       autoAnimate: true, autoAnimateDuration: 0.9,
       plugins: [RevealMarkdown]
     });
-    deck.initialize();
+    function reportLoadError(message) {
+      const box = document.getElementById('load-error');
+      box.textContent = 'No se pudo cargar la presentación: ' + message;
+      box.hidden = false;
+    }
+    window.addEventListener('error', event => reportLoadError(event.message || 'Error en JavaScript'));
+    window.addEventListener('unhandledrejection', event => reportLoadError(event.reason?.message || String(event.reason)));
+    deck.initialize().then(() => {
+      const slides = document.querySelectorAll('.reveal .slides section');
+      if (!slides.length || !slides[0].textContent.trim()) {
+        reportLoadError('Markdown sin diapositivas. Comprueba /slides.md y /vendor/markdown.js.');
+      }
+    }).catch(error => reportLoadError(error.message));
     window.addEventListener('message', event => {
       if (event.origin !== location.origin || event.data?.type !== 'episode04-pilot') return;
       if (event.data.command === 'next') deck.next();
