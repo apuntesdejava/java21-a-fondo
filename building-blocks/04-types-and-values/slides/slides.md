@@ -20,6 +20,9 @@
 
 <small>JLS 21 §5.2 · Ejemplo 01</small>
 
+Note:
+01-assignment-variable/AssignmentVariable.java
+
 ---
 
 ## Cambiamos una palabra: `final`
@@ -32,6 +35,9 @@
 
 <small>JLS 21 §§5.2, 15.29 · Ejemplo 02</small>
 
+Note:
+02-assignment-constant/AssignmentConstant.java
+
 ---
 
 ## Tres preguntas diferentes
@@ -39,6 +45,9 @@
 <div class="value-grid"><div>Valor</div><div>Tipo de la expresión</div><div>Tipo del destino</div></div>
 
 <p class="fragment lead">¿Qué conversión autoriza Java <strong>en compilación</strong>?</p>
+
+Note:
+02-assignment-constant/AssignmentConstant.java
 
 ---
 
@@ -81,6 +90,9 @@
 
 <small>JLS 21 §§4.2.2, 5.6 · Ejemplo 03</small>
 
+Note:
+03-overflow-before-assignment/OverflowBeforeAssignment.java
+
 ---
 
 ## ¿Dónde sucede el overflow?
@@ -90,6 +102,9 @@
 <p class="fragment lead">La asignación ocurre <strong>después</strong> de la operación.</p>
 
 <p class="fragment minor">El destino no puede recuperar información perdida.</p>
+
+Note:
+03-overflow-before-assignment/OverflowBeforeAssignment.java
 
 ---
 
@@ -101,6 +116,9 @@
 
 <small>También recuerda: `short + short` produce `int`.</small>
 
+Note:
+03-overflow-before-assignment/OverflowBeforeAssignment.java
+
 ---
 
 ## Literales: distintas escrituras
@@ -111,6 +129,9 @@
 
 <small>JLS 21 §3.10.1 · Ejemplo 04</small>
 
+Note:
+04-literal-notations/LiteralNotations.java
+
 ---
 
 ## Las reglas de escritura importan
@@ -120,6 +141,10 @@
 <p class="fragment">Y <code>1.0</code> tiene tipo <strong><code>double</code></strong> por defecto: `float f = 1.0;` <strong>NO COMPILA</strong>.</p>
 
 <small>JLS 21 §§3.10.1–3.10.2 · Ejemplos 05 y 06</small>
+
+Note:
+05-literal-underscore-invalid/LiteralUnderscoreInvalid.java
+06-float-literal-invalid/FloatLiteralInvalid.java
 
 ---
 
@@ -133,6 +158,9 @@
 
 <small>JLS 21 §4.2.1 · Ejemplo 07</small>
 
+Note:
+07-char-numeric/CharNumeric.java
+
 ---
 
 ## `char` no equivale a «símbolo visible»
@@ -143,6 +171,9 @@
 
 <p class="fragment lead">¿Cuánto devuelve <code>"😀".length()</code>?</p>
 
+Note:
+08-char-utf16/CharUtf16.java
+
 ---
 
 ## UTF-16: un punto de código
@@ -150,6 +181,9 @@
 <div class="emoji-box"><strong>😀</strong><span>U+1F600</span></div>
 
 <p class="fragment minor">Punto de código Unicode</p>
+
+Note:
+08-char-utf16/CharUtf16.java
 
 ---
 
@@ -163,6 +197,9 @@
 
 <small>Representación UTF-16, no dos caracteres visibles · Ejemplo 08</small>
 
+Note:
+08-char-utf16/CharUtf16.java
+
 ---
 
 ## `boolean` no es numérico
@@ -174,6 +211,9 @@
 <p class="fragment minor">La representación interna de una JVM no permite conversiones numéricas en el lenguaje Java.</p>
 
 <small>JLS 21 §4.2.5 · Ejemplo 09</small>
+
+Note:
+09-boolean-cast-invalid/BooleanCastInvalid.java
 
 ---
 
@@ -198,6 +238,9 @@
 
 <p class="fragment status-good"><code>f == f + 1f</code> → true</p>
 
+Note:
+10-float-precision/FloatPrecision.java
+
 ---
 
 ## Valores representables cerca de 2²⁴
@@ -206,6 +249,9 @@
 
 <p class="minor">Valores <code>float</code> consecutivos en este intervalo.</p>
 
+Note:
+10-float-precision/FloatPrecision.java
+
 ---
 
 ## La suma ideal cae a mitad de camino
@@ -213,6 +259,9 @@
 <div class="float-track"><div class="float-line"></div><span class="float-dot first"></span><span class="float-dot last"></span><span class="float-candidate fragment fade-in">16 777 217 ↓</span><span class="float-label first">16 777 216</span><span class="float-label last">16 777 218</span></div>
 
 <p class="fragment lead">Ese valor entero no es representable como <code>float</code> aquí.</p>
+
+Note:
+10-float-precision/FloatPrecision.java
 
 ---
 
@@ -224,6 +273,9 @@
 
 <small>No «ignora el uno»: aplica redondeo a un valor representable.</small>
 
+Note:
+10-float-precision/FloatPrecision.java
+
 ---
 
 ## ¿Y con `double`?
@@ -233,6 +285,9 @@
 <p class="fragment minor">Aquí, <code>double</code> puede representar exactamente ambos enteros.</p>
 
 <small>Ejemplo 10 · JLS 21 §4.2.3</small>
+
+Note:
+10-float-precision/FloatPrecision.java
 
 ---
 
@@ -246,6 +301,9 @@
 
 <small>Ejemplo 11 · Aproximación binaria y redondeo</small>
 
+Note:
+11-double-decimals/DoubleDecimals.java
+
 ---
 
 ## Copiar un primitivo
@@ -255,6 +313,9 @@
 <p class="fragment lead">Cambiar <code>b</code> no cambia el valor de <code>a</code>.</p>
 
 <small>Ejemplo 12</small>
+
+Note:
+12-copy-vs-alias/CopyVsAlias.java
 
 ---
 
@@ -266,6 +327,9 @@
 
 <small>Modelo lógico, no mapa físico de memoria · JLS §4.3</small>
 
+Note:
+12-copy-vs-alias/CopyVsAlias.java
+
 ---
 
 ## ¿Qué copiamos al asignar?
@@ -273,6 +337,9 @@
 <div class="compare"><div><small>Primitivo</small><strong>valor</strong></div><div><small>Referencia</small><strong>referencia</strong></div></div>
 
 <p class="fragment lead">Copiar la referencia <strong>no copia el objeto</strong>.</p>
+
+Note:
+12-copy-vs-alias/CopyVsAlias.java
 
 ---
 
@@ -284,6 +351,9 @@
 
 <small>JLS 21 §4.3.3 · Ejemplo 13</small>
 
+Note:
+13-string-is-reference/StringIsReference.java
+
 ---
 
 ## Boxing y unboxing
@@ -294,6 +364,9 @@
 
 <small>Ejemplo 14 · Inspección con <code>javap -c</code></small>
 
+Note:
+14-boxing-inspection/BoxingInspection.java
+
 ---
 
 ## Volvemos a `int`
@@ -303,6 +376,9 @@
 <p class="fragment lead"><code>intValue()</code> aparece en el bytecode.</p>
 
 <small>JLS 21 §§5.1.7–5.1.8</small>
+
+Note:
+14-boxing-inspection/BoxingInspection.java
 
 ---
 
@@ -316,6 +392,9 @@
 
 <small>Ejemplo 15</small>
 
+Note:
+15-null-unboxing/NullUnboxing.java
+
 ---
 
 ## El punto donde falla
@@ -325,6 +404,9 @@
 <p class="fragment minor">Comparar con <code>0</code> exige convertir la referencia a <code>int</code>.</p>
 
 <small>JLS 21 §§5.1.8, 15.21</small>
+
+Note:
+15-null-unboxing/NullUnboxing.java
 
 ---
 

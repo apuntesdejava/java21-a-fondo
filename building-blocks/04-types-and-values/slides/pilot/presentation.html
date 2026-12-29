@@ -12,18 +12,19 @@
   <div id="load-error" role="alert" hidden style="position:fixed;z-index:9999;inset:20px auto auto 20px;max-width:85%;padding:20px;background:#4a1624;color:#fff;font:22px Segoe UI,sans-serif;border:2px solid #ffa6a6;border-radius:12px"></div>
   <div class="reveal">
     <div class="slides">
-      <section data-markdown="/slides.md" data-separator="^---$" data-separator-vertical="^\|\|\|$" data-charset="utf-8"></section>
+      <section data-markdown="/slides.md" data-separator="^---$" data-separator-vertical="^\|\|\|$" data-separator-notes="^Note:" data-charset="utf-8"></section>
     </div>
   </div>
   <script src="/vendor/reveal.js"></script>
   <script src="/vendor/markdown.js"></script>
+  <script src="/vendor/notes.js"></script>
   <script>
     const deck = new Reveal({
       width: 1152, height: 1080, margin: 0.045,
       minScale: 0.2, maxScale: 1.5, controls: false,
       progress: true, center: true, transition: 'none',
       autoAnimate: true, autoAnimateDuration: 0.9,
-      plugins: [RevealMarkdown]
+      plugins: [RevealMarkdown, RevealNotes]
     });
     function reportLoadError(message) {
       const box = document.getElementById('load-error');
